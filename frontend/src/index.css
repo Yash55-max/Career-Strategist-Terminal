@@ -1,0 +1,204 @@
+:root {
+  --bg-obsidian: #0A0A0A;
+  --text-slate: #888888;
+  --text-primary: #E0E0E0;
+  --highlight-green: #00C853;
+  --border-color: #2D2D2D;
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-sans: 'Inter', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-obsidian);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.text-green {
+  color: var(--highlight-green);
+}
+
+.text-slate {
+  color: var(--text-slate);
+}
+
+/* Layout */
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem;
+  display: grid;
+  grid-template-columns: 350px 1fr;
+  gap: 2rem;
+  min-height: 100vh;
+}
+
+@media (max-width: 1024px) {
+  .container {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Cards / Panels */
+.panel {
+  background-color: var(--bg-obsidian);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.panel-header {
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 0.75rem;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  color: var(--highlight-green);
+}
+
+/* Forms & Inputs */
+textarea, input {
+  width: 100%;
+  background-color: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  padding: 0.75rem;
+  border-radius: 0; /* Sharp corners inside inputs */
+  resize: vertical;
+  transition: border-color 0.2s ease;
+}
+
+textarea:focus, input:focus {
+  outline: none;
+  border-color: var(--highlight-green);
+}
+
+textarea::placeholder, input::placeholder {
+  color: var(--text-slate);
+}
+
+button {
+  background-color: transparent;
+  color: var(--highlight-green);
+  border: 1px solid var(--highlight-green);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  padding: 0.75rem 1.5rem;
+  cursor: pointer;
+  text-transform: uppercase;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+button:hover {
+  background-color: var(--highlight-green);
+  color: var(--bg-obsidian);
+}
+
+button:disabled {
+  border-color: var(--text-slate);
+  color: var(--text-slate);
+  cursor: not-allowed;
+  background-color: transparent;
+}
+
+/* Grid System for Dashboard */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+@media (max-width: 768px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Micro-interactions / Feedback */
+.status-indicator {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background-color: var(--highlight-green);
+  border-radius: 50%;
+  margin-right: 8px;
+}
+
+.status-indicator.processing {
+  background-color: var(--text-slate);
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: 0.5; }
+  50% { opacity: 1; }
+  100% { opacity: 0.5; }
+}
+
+.gap-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem;
+  border: 1px solid var(--border-color);
+  margin-bottom: 0.5rem;
+  background-color: rgba(0, 200, 83, 0.05);
+}
+
+.gap-item .label {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+.gap-item .severity {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid var(--text-slate);
+  color: var(--text-slate);
+}
+
+.gap-item .severity.high {
+  border-color: var(--highlight-green);
+  color: var(--highlight-green);
+}
+
+.terminal-block {
+  background-color: #111;
+  border: 1px solid var(--border-color);
+  padding: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--text-slate);
+  overflow-x: auto;
+  white-space: pre-wrap;
+}
+
+.terminal-block strong {
+  color: var(--highlight-green);
+}
